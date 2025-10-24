@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mbak yuhu yang kasar</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1f1f1f, #3a3a3a);
+      color: #fff;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    #phrase {
+      font-size: 1.4rem;
+      margin: 20px 0;
+      padding: 20px 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      max-width: 600px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    button {
+      background: #00b894;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #019875;
+      transform: scale(1.05);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 0.9rem;
+      opacity: 0.6;
+    }
+
+    /* Animasi muncul halus */
+    .fade {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  </style>
+</head>
+<body>
+  <h1>yokk dibaca dulu mbakk yuhu yang kasar dan tak berpendidikan</h1>
+  <div id="phrase">Klik tombol di bawah untuk mulai!</div>
+  <button onclick="showPhrase()">yok klik lagi</button>
+  <footer>dari saya orang di x</footer>
+
+  <script>
+    const phrases = [
+      "Ketika orang tidak berpendidikan berbicara",
+      "mereka sering menggunakan kata-kata kasar.",
+      "itu karena mereka tidak pernah diajari tentang sopan santun.",
+      "seperti halnya kau mbak yuhu.",
+      "ayoo belajar sopan santun dulu baru bersosmed mbakk",
+    ];
+
+    let index = 0; // mulai dari frasa pertama
+    const phraseBox = document.getElementById('phrase');
+
+    function showPhrase() {
+      // animasi hilang
+      phraseBox.classList.add('fade');
+
+      setTimeout(() => {
+        phraseBox.textContent = phrases[index];
+        phraseBox.classList.remove('fade');
+
+        index++;
+        if (index >= phrases.length) {
+          index = 0; // kembali ke awal setelah selesai
+        }
+      }, 300);
+    }
+
+    // tampilkan frasa pertama otomatis
+    window.onload = () => {
+      phraseBox.textContent = phrases[index];
+      index++;
+    };
+  </script>
+</body>
+</html>
